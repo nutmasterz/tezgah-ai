@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Tezgah AI — Ürün Açıklaması Üretici</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gece:#12151C;
+    --panel:#1B2028;
+    --panel-2:#20262F;
+    --fener:#F2A93B;
+    --fener-soft:#FFD98E;
+    --kagit:#F5F1E6;
+    --metin:#ECE9E2;
+    --metin-dim:#9CA3AF;
+    --hat:#2C3340;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--gece);
+    color:var(--metin);
+    font-family:'Manrope',sans-serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 24px 80px;}
+
+  /* ---------- Hero ---------- */
+  .hero{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;margin-bottom:64px;}
+  @media(max-width:820px){.hero{grid-template-columns:1fr;}}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--fener);
+    font-size:13px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:44px;
+    line-height:1.08;
+    margin:0 0 18px;
+    letter-spacing:-.01em;
+  }
+  h1 span{color:var(--fener);}
+  .hero p{color:var(--metin-dim);font-size:16.5px;max-width:46ch;margin:0 0 26px;}
+  .hero-stats{display:flex;gap:28px;font-family:'IBM Plex Mono',monospace;}
+  .hero-stats div b{display:block;color:var(--fener-soft);font-size:20px;}
+  .hero-stats div span{font-size:12px;color:var(--metin-dim);}
+
+  /* ---------- Receipt ---------- */
+  .receipt-holder{display:flex;justify-content:center;}
+  .receipt{
+    background:var(--kagit);
+    color:#1c1c1c;
+    width:280px;
+    padding:22px 20px 26px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.55);
+    position:relative;
+    transform:rotate(-2deg);
+  }
+  .receipt::before{
+    content:"";
+    position:absolute;top:-10px;left:0;right:0;height:12px;
+    background:
+      linear-gradient(135deg, var(--kagit) 25%, transparent 25%) 0 0/12px 12px,
+      linear-gradient(-135deg, var(--kagit) 25%, transparent 25%) 0 0/12px 12px;
+    background-color:var(--gece);
+  }
+  .r-title{text-align:center;font-weight:600;letter-spacing:.08em;margin-bottom:2px;}
+  .r-sub{text-align:center;font-size:10px;color:#6b6b6b;margin-bottom:12px;}
+  .r-line{border-top:1px dashed #b9b3a1;margin:10px 0;}
+  .r-label{font-size:10px;color:#8a8371;letter-spacing:.08em;margin-bottom:3px;}
+  .r-val{margin-bottom:10px;}
+  .r-tags span{display:inline-block;background:#e8e2d0;padding:2px 6px;margin:0 4px 4px 0;border-radius:2px;font-size:10.5px;}
+  .r-foot{text-align:center;margin-top:14px;font-size:10px;color:#8a8371;}
+
+  /* ---------- Panels ---------- */
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--hat);
+    border-radius:10px;
+    padding:32px;
+    margin-bottom:28px;
+  }
+  .panel h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:22px;
+    margin:0 0 6px;
+  }
+  .panel .desc{color:var(--metin-dim);font-size:14px;margin:0 0 26px;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+  label{display:block;font-size:12.5px;color:var(--metin-dim);margin-bottom:6px;font-family:'IBM Plex Mono',monospace;}
+  input[type=text], textarea, select{
+    width:100%;
+    background:var(--panel-2);
+    border:1px solid var(--hat);
+    border-radius:6px;
+    padding:10px 12px;
+    color:var(--metin);
+    font-family:'Manrope',sans-serif;
+    font-size:14px;
+  }
+  textarea{resize:vertical;min-height:78px;}
+  .field{margin-bottom:18px;}
+  input:focus, textarea:focus, select:focus{outline:2px solid var(--fener);outline-offset:1px;}
+
+  .btn{
+    background:var(--fener);
+    color:#1a1305;
+    border:none;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    letter-spacing:.04em;
+    padding:13px 22px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .btn:hover{background:var(--fener-soft);}
+  .btn:disabled{opacity:.6;cursor:default;}
+  .btn-ghost{
+    background:transparent;border:1px solid var(--hat);color:var(--metin-dim);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;padding:7px 12px;border-radius:5px;cursor:pointer;
+  }
+  .btn-ghost:hover{color:var(--metin);border-color:var(--fener);}
+
+  .err{color:#ff8a8a;font-size:13px;margin-top:10px;font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- Output receipt ---------- */
+  #cikti-alani{margin-top:30px;display:none;}
+  .print-receipt{
+    background:var(--kagit);color:#1c1c1c;max-width:420px;margin:0 auto;
+    padding:26px 26px 20px;font-family:'IBM Plex Mono',monospace;font-size:13px;
+    position:relative;box-shadow:0 20px 45px -18px rgba(0,0,0,.6);
+    animation:dusme .5s ease;
+  }
+  @keyframes dusme{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:translateY(0);}}
+  .print-receipt::before{
+    content:"";position:absolute;top:-10px;left:0;right:0;height:12px;
+    background:
+      linear-gradient(135deg, var(--kagit) 25%, transparent 25%) 0 0/14px 14px,
+      linear-gradient(-135deg, var(--kagit) 25%, transparent 25%) 0 0/14px 14px;
+    background-color:var(--gece);
+  }
+  .print-receipt::after{
+    content:"";position:absolute;bottom:-10px;left:0;right:0;height:12px;
+    background:
+      linear-gradient(45deg, var(--kagit) 25%, transparent 25%) 0 100%/14px 14px,
+      linear-gradient(-45deg, var(--kagit) 25%, transparent 25%) 0 100%/14px 14px;
+    background-color:var(--gece);
+  }
+  .po-title{text-align:center;font-weight:600;letter-spacing:.1em;margin-bottom:2px;}
+  .po-sub{text-align:center;font-size:10.5px;color:#6b6b6b;margin-bottom:14px;}
+  .po-line{border-top:1px dashed #b9b3a1;margin:12px 0;}
+  .po-label{font-size:10.5px;color:#8a8371;letter-spacing:.08em;margin-bottom:4px;text-transform:uppercase;}
+  .po-val{margin-bottom:14px;white-space:pre-wrap;}
+  .po-tags span{display:inline-block;background:#e8e2d0;padding:3px 7px;margin:0 5px 5px 0;border-radius:2px;font-size:11px;}
+  .po-foot{text-align:center;margin-top:6px;font-size:10.5px;color:#8a8371;}
+
+  .copy-row{display:flex;justify-content:center;gap:10px;margin-top:16px;}
+
+  /* ---------- How it works ---------- */
+  .adimlar{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:720px){.adimlar{grid-template-columns:1fr;}}
+  .adim{background:var(--panel);border:1px solid var(--hat);border-radius:10px;padding:22px;}
+  .adim .no{font-family:'IBM Plex Mono',monospace;color:var(--fener);font-size:13px;margin-bottom:10px;}
+  .adim h3{margin:0 0 8px;font-family:'Space Grotesk',sans-serif;font-size:17px;}
+  .adim p{margin:0;color:var(--metin-dim);font-size:13.5px;}
+
+  footer{text-align:center;color:var(--metin-dim);font-size:12.5px;margin-top:60px;font-family:'IBM Plex Mono',monospace;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">esnaf i&ccedil;in yapay zeka</div>
+      <h1>&Uuml;r&uuml;n&uuml; yaz,<br><span>tezgah&#305;n&#305;</span> haz&#305;rla.</h1>
+      <p>Trendy​ol, Hepsiburada veya Instagram i&ccedil;in ba&#351;l&#305;k, a&ccedil;&#305;klama, etiket ve reklam metnini 20 saniyede &uuml;retir. Yaz&#305; yazmaya de&#287;il, sat&#305;&#351; yapmaya vakit ay&#305;r.</p>
+      <div class="hero-stats">
+        <div><b>~20 sn</b><span>metin ba&#351;&#305;na</span></div>
+        <div><b>3</b><span>platform format&#305;</span></div>
+        <div><b>0 &#8378;</b><span>ilk 3 fi&#351;</span></div>
+      </div>
+    </div>
+    <div class="receipt-holder">
+      <div class="receipt">
+        <div class="r-title">TEZGAH AI</div>
+        <div class="r-sub">&Ouml;RNEK Fİ&#350;</div>
+        <div class="r-line"></div>
+        <div class="r-label">BA&#350;LIK</div>
+        <div class="r-val">El Yap&#305;m&#305; Zeytinya&#287;l&#305; Sabun Seti (4'l&uuml;)</div>
+        <div class="r-label">ETİKETLER</div>
+        <div class="r-tags">
+          <span>#do&#287;al</span><span>#elyap&#305;m&#305;</span><span>#hediyeseti</span>
+        </div>
+        <div class="r-line"></div>
+        <div class="r-foot">TE&#350;EKK&Uuml;RLER &mdash; tekrar bekleriz</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Fi&#351;i kes</h2>
+    <p class="desc">&Uuml;r&uuml;n bilgilerini gir, platformu se&ccedil;, biz yaz&#305;y&#305; &ccedil;&#305;kar&#305;yoruz.</p>
+
+    <div class="field">
+      <label>&Uuml;R&Uuml;N ADI</label>
+      <input type="text" id="urunAdi" placeholder="&ouml;rn. El yap&#305;m&#305; zeytinya&#287;&#305; sabunu">
+    </div>
+    <div class="field">
+      <label>&Ouml;ZELLİKLER / DETAYLAR</label>
+      <textarea id="ozellikler" placeholder="&ouml;rn. %100 do&#287;al, 100gr, lavanta kokulu, hassas ciltler i&ccedil;in uygun, 4'l&uuml; set"></textarea>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label>PLATFORM</label>
+        <select id="platform">
+          <option value="trendyol">Trendyol / Hepsiburada a&ccedil;&#305;klamas&#305;</option>
+          <option value="instagram">Instagram / TikTok reklam metni</option>
+          <option value="ikisi">İkisi de</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>TON</label>
+        <select id="ton">
+          <option value="samimi">Samimi</option>
+          <option value="profesyonel">Profesyonel</option>
+          <option value="eglenceli">E&#287;lenceli</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="uretBtn" onclick="uret()">Fİ&#350;İ YAZDIR &rarr;</button>
+    <div class="err" id="hataMsg"></div>
+
+    <div id="cikti-alani">
+      <div class="print-receipt" id="printReceipt"></div>
+      <div class="copy-row">
+        <button class="btn-ghost" onclick="kopyala()">Metni kopyala</button>
+        <button class="btn-ghost" onclick="uret()">Yeniden yaz</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Nas&#305;l &ccedil;al&#305;&#351;&#305;r</h2>
+    <div class="adimlar">
+      <div class="adim"><div class="no">01</div><h3>Bilgiyi gir</h3><p>&Uuml;r&uuml;n ad&#305; ve birka&ccedil; &ouml;zellik yeterli, uzun formlarla u&#287;ra&#351;ma.</p></div>
+      <div class="adim"><div class="no">02</div><h3>Fi&#351;i kes</h3><p>Yapay zeka platforma ve tona uygun ba&#351;l&#305;k, a&ccedil;&#305;klama ve etiket &uuml;retir.</p></div>
+      <div class="adim"><div class="no">03</div><h3>Yap&#305;&#351;t&#305;r, sat</h3><p>Metni kopyala, ilan&#305;na yap&#305;&#351;t&#305;r, s&#305;radaki &uuml;r&uuml;ne ge&ccedil;.</p></div>
+    </div>
+  </div>
+
+  <footer>TEZGAH AI &mdash; k&uuml;&ccedil;&uuml;k sat&#305;c&#305;lar i&ccedil;in yaz&#305;lm&#305;&#351;t&#305;r</footer>
+</div>
+
+<script>
+async function uret(){
+  const urunAdi = document.getElementById('urunAdi').value.trim();
+  const ozellikler = document.getElementById('ozellikler').value.trim();
+  const platform = document.getElementById('platform').value;
+  const ton = document.getElementById('ton').value;
+  const hata = document.getElementById('hataMsg');
+  const btn = document.getElementById('uretBtn');
+  const cikti = document.getElementById('cikti-alani');
+  const kagit = document.getElementById('printReceipt');
+
+  hata.textContent = '';
+  if(!urunAdi){ hata.textContent = 'Lütfen ürün adını gir.'; return; }
+
+  btn.disabled = true;
+  btn.textContent = 'YAZDIRILIYOR...';
+  cikti.style.display = 'none';
+
+  const platformMetni = platform === 'trendyol' ? 'Trendyol/Hepsiburada ürün açıklaması'
+    : platform === 'instagram' ? 'Instagram/TikTok reklam metni'
+    : 'hem pazaryeri ürün açıklaması hem Instagram/TikTok reklam metni';
+
+  const prompt = `Sen Türkçe konuşan bir e-ticaret metin yazarısın. Aşağıdaki ürün için ${platformMetni} yaz. Ton: ${ton}.
+Ürün adı: ${urunAdi}
+Özellikler: ${ozellikler || 'belirtilmedi, ürün adına göre makul varsayımlar yap'}
+
+SADECE aşağıdaki JSON formatında yanıt ver, başka hiçbir şey yazma, markdown backtick kullanma:
+{"baslik":"SEO uyumlu kısa ürün başlığı (max 60 karakter)","aciklama":"3-4 cümlelik satış odaklı ürün açıklaması","etiketler":["etiket1","etiket2","etiket3","etiket4","etiket5"],"reklamMetni":"Instagram/TikTok için 2 cümlelik, emojili kısa reklam metni"}`;
+
+  try{
+    const response = await fetch("/.netlify/functions/uret", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+    const data = await response.json();
+    let text = data.content.map(b => b.text || '').join('').trim();
+    text = text.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(text);
+
+    const tagsHtml = parsed.etiketler.map(t => `<span>#${t.replace(/^#/,'')}</span>`).join('');
+
+    kagit.innerHTML = `
+      <div class="po-title">TEZGAH AI</div>
+      <div class="po-sub">SATI&#350; Fİ&#350;İ</div>
+      <div class="po-line"></div>
+      <div class="po-label">Ba&#351;l&#305;k</div>
+      <div class="po-val">${parsed.baslik}</div>
+      <div class="po-label">A&ccedil;&#305;klama</div>
+      <div class="po-val">${parsed.aciklama}</div>
+      <div class="po-label">Etiketler</div>
+      <div class="po-val po-tags">${tagsHtml}</div>
+      <div class="po-label">Reklam Metni</div>
+      <div class="po-val">${parsed.reklamMetni}</div>
+      <div class="po-line"></div>
+      <div class="po-foot">TE&#350;EKK&Uuml;RLER &mdash; tekrar bekleriz</div>
+    `;
+    cikti.style.display = 'block';
+    window.__sonCikti = `${parsed.baslik}\n\n${parsed.aciklama}\n\nEtiketler: ${parsed.etiketler.map(t=>'#'+t.replace(/^#/,'')).join(' ')}\n\nReklam metni: ${parsed.reklamMetni}`;
+  }catch(e){
+    hata.textContent = 'Bir şeyler ters gitti, tekrar dener misin?';
+    console.error(e);
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'FİŞİ YAZDIR →';
+  }
+}
+
+function kopyala(){
+  if(window.__sonCikti){
+    navigator.clipboard.writeText(window.__sonCikti);
+    const b = event.target;
+    const eski = b.textContent;
+    b.textContent = 'Kopyalandı!';
+    setTimeout(()=>b.textContent = eski, 1400);
+  }
+}
+</script>
+</body>
+</html>
